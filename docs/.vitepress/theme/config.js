@@ -1,4 +1,4 @@
-﻿import { generateSidebar } from "vitepress-sidebar";
+import { generateSidebar } from "vitepress-sidebar";
 import taskLists from "markdown-it-task-checkbox";
 
 // https://vitepress-sidebar.cdget.com/zhHans/introduction
@@ -38,7 +38,7 @@ const themeConfig = {
   logo: "/logo.jpg",
   favicon: "/favicon.ico",
   title: "JC Note",
-  description: "個人日常隨筆、工作筆記和學習記錄",
+  description: "在程式、書法與閱讀之間，慢慢寫——個人日常隨筆、工作筆記和學習記錄",
   lastUpdated: false,
   cleanUrls: true,
   outlineLevel: 2,
@@ -73,6 +73,7 @@ const themeConfig = {
     next: "下一頁",
   },
   footer: {
+    message: "慢慢寫，慢慢讀。",
     copyright: "Copyright © 2024-present Chia-Chun Chen",
   },
 };
