@@ -23,7 +23,6 @@ jobs:
       - name: Build with Astro
         uses: withastro/action@v3
         with:
-          path: ./dist
           node-version: 20
   deploy:
     needs: build
