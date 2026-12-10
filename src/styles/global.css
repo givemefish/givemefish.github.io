@@ -70,23 +70,6 @@ header.site .tagline { color: var(--ink-soft); margin-top: 4px; font-size: 0.95r
 article.post h1 { font-family: var(--serif); font-size: 1.9rem; line-height: 1.4; }
 article.post .meta { color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 24px; }
 article.post .body p { margin: 1em 0; }
-article.post .body.vertical {
-  writing-mode: vertical-rl;
-  max-height: 70vh;
-  overflow-x: auto;
-  font-family: var(--serif);
-  line-height: 2.1;
-  padding: 12px 4px;
-}
-.toggle-vertical {
-  border: 1px solid var(--line);
-  background: var(--paper-soft);
-  color: var(--ink);
-  border-radius: 6px;
-  padding: 4px 12px;
-  cursor: pointer;
-  font-size: 0.85rem;
-}
 footer.site {
   border-top: 1px solid var(--line);
   margin-top: 48px;

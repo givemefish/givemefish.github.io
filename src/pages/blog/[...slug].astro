@@ -15,21 +15,12 @@ const fmt = (d) => d.toLocaleDateString("zh-TW", { year: "numeric", month: "long
     <div class="meta">
       {fmt(post.data.date)}
       {post.data.threads && <> · <a href={post.data.threads}>Threads 原文</a></>}
-      {" "}<button class="toggle-vertical" id="vt">直式閱讀</button>
     </div>
-    <div class="body" id="post-body">
+    <div class="body">
       <Content />
     </div>
     <div class="tags">
       {post.data.tags.map((t) => <a href={`/tags/${t}/`}>{t}</a>)}
     </div>
   </article>
-  <script>
-    const btn = document.getElementById("vt");
-    const body = document.getElementById("post-body");
-    btn?.addEventListener("click", () => {
-      body?.classList.toggle("vertical");
-      btn.textContent = body?.classList.contains("vertical") ? "橫式閱讀" : "直式閱讀";
-    });
-  </script>
 </Base>
