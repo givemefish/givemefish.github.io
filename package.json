@@ -1,17 +1,15 @@
 {
+  "name": "jc-note",
   "type": "module",
+  "version": "1.0.0",
   "scripts": {
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
-  "devDependencies": {
-    "markdown-it-anchor": "^9.2.0",
-    "markdown-it-footnote": "^4.0.0",
-    "markdown-it-mark": "^4.0.0",
-    "markdown-it-mathjax3": "^4.3.2",
-    "markdown-it-task-checkbox": "^1.0.6",
-    "vitepress": "^1.4.0",
-    "vitepress-sidebar": "^1.27.1"
+  "dependencies": {
+    "astro": "^5.0.0",
+    "@astrojs/rss": "^4.0.0",
+    "@astrojs/sitemap": "^3.0.0"
   }
 }

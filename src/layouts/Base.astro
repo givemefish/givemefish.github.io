@@ -1,0 +1,38 @@
+---
+import "../styles/global.css";
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} · JC Note` : "JC Note — 在程式、書法與閱讀之間，慢慢寫";
+---
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description ?? "陳佳駿的個人部落格：書法、閱讀、程式與史論短文。"} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="JC Note" href="/rss.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site">
+        <a class="brand" href="/">JC Note<span class="seal">魚</span></a>
+        <div class="tagline">在程式、書法與閱讀之間，慢慢寫</div>
+        <nav>
+          <a href="/">文章</a>
+          <a href="/tags/">標籤</a>
+          <a href="/about/">關於</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer class="site">
+        慢慢寫，慢慢讀。© 2024–present Chia-Chun Chen
+      </footer>
+    </div>
+  </body>
+</html>
