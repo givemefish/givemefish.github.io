@@ -1,0 +1,135 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="搜尋" description="搜尋 JC Note 的全部文章（標題與內文）">
+  <h1 class="search-title">搜尋</h1>
+  <form id="search-form" role="search">
+    <input
+      id="search-input"
+      type="search"
+      name="q"
+      placeholder="輸入關鍵字，搜尋標題與全文…"
+      autocomplete="off"
+      autofocus
+    />
+  </form>
+  <p id="search-status" class="search-status">正在載入索引…</p>
+  <ul id="search-results" class="post-list"></ul>
+</Base>
+
+<style>
+  .search-title { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 16px; }
+  #search-form { margin-bottom: 8px; }
+  #search-input {
+    width: 100%;
+    font: inherit;
+    font-size: 1.05rem;
+    padding: 10px 14px;
+    color: var(--ink);
+    background: var(--paper-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    outline: none;
+  }
+  #search-input:focus { border-color: var(--teal); }
+  .search-status { color: var(--ink-soft); font-size: 0.9rem; margin: 6px 0 0; }
+  .post-list mark { background: transparent; color: var(--seal); font-weight: 700; }
+  .post-list .snippet { color: var(--ink-soft); margin-top: 6px; }
+</style>
+
+<script>
+  const input = document.getElementById("search-input");
+  const status = document.getElementById("search-status");
+  const list = document.getElementById("search-results");
+  let index = null;
+
+  const esc = (s) =>
+    s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function highlight(text, terms) {
+    let out = esc(text);
+    for (const t of terms) {
+      if (!t) continue;
+      out = out.split(esc(t)).join(`<mark>${esc(t)}</mark>`);
+    }
+    return out;
+  }
+
+  function snippet(text, terms) {
+    const lower = text.toLowerCase();
+    let pos = -1;
+    for (const t of terms) {
+      const i = lower.indexOf(t.toLowerCase());
+      if (i >= 0 && (pos < 0 || i < pos)) pos = i;
+    }
+    if (pos < 0) return text.slice(0, 90) + (text.length > 90 ? "…" : "");
+    const start = Math.max(0, pos - 40);
+    const end = Math.min(text.length, pos + 80);
+    return (start > 0 ? "…" : "") + text.slice(start, end) + (end < text.length ? "…" : "");
+  }
+
+  function search(q) {
+    const terms = q.trim().split(/\s+/).filter(Boolean);
+    if (!index) return;
+    if (terms.length === 0) {
+      list.innerHTML = "";
+      status.textContent = `共 ${index.length} 篇文章，輸入關鍵字開始搜尋（可搜標題、標籤與全文）。`;
+      return;
+    }
+    const results = [];
+    for (const post of index) {
+      const titleL = post.title.toLowerCase();
+      const textL = post.text.toLowerCase();
+      const tagsL = post.tags.join(" ").toLowerCase();
+      let score = 0;
+      let ok = true;
+      for (const t of terms) {
+        const tl = t.toLowerCase();
+        const inTitle = titleL.includes(tl);
+        const inTags = tagsL.includes(tl);
+        const count = textL.split(tl).length - 1;
+        if (!inTitle && !inTags && count === 0) { ok = false; break; }
+        score += (inTitle ? 10 : 0) + (inTags ? 5 : 0) + Math.min(count, 10);
+      }
+      if (ok) results.push({ post, score });
+    }
+    results.sort((a, b) => b.score - a.score || b.post.date.localeCompare(a.post.date));
+    status.textContent = results.length
+      ? `找到 ${results.length} 篇`
+      : "沒有找到符合的文章，換個關鍵字試試。";
+    list.innerHTML = results
+      .map(
+        ({ post }) => `<li>
+          <div class="date">${post.date}</div>
+          <a class="title" href="${post.url}">${highlight(post.title, terms)}</a>
+          <div class="snippet">${highlight(snippet(post.text, terms), terms)}</div>
+          ${post.tags.length ? `<div class="tags">${post.tags.map((t) => `<a href="/tags/${encodeURIComponent(t)}/">${esc(t)}</a>`).join("")}</div>` : ""}
+        </li>`
+      )
+      .join("");
+  }
+
+  fetch("/search.json")
+    .then((r) => r.json())
+    .then((data) => {
+      index = data;
+      const q = new URLSearchParams(location.search).get("q") || "";
+      input.value = q;
+      search(q);
+    })
+    .catch(() => {
+      status.textContent = "索引載入失敗，請重新整理頁面。";
+    });
+
+  let timer;
+  input.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const q = input.value;
+      const url = q ? `/search/?q=${encodeURIComponent(q)}` : "/search/";
+      history.replaceState(null, "", url);
+      search(q);
+    }, 150);
+  });
+  document.getElementById("search-form").addEventListener("submit", (e) => e.preventDefault());
+</script>
