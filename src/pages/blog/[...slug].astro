@@ -22,7 +22,7 @@ const original = await getEntry("original", post.id);
     <div class="meta">
       {fmtDate(post.data.date)}
       {post.data.threads && <> · <a href={post.data.threads}>Threads 原文</a></>}
-      {original && <> · <a href={`/original/${post.id}/`}>出處原文</a></>}
+      {original ? <> · <a href={`/original/${post.id}/`}>出處原文</a></> : post.data.originalUrl && <> · <a href={post.data.originalUrl}>出處原文</a></>}
     </div>
     <div class="body">
       <Content />

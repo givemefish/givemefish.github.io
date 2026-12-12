@@ -8,6 +8,7 @@ const blog = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     threads: z.string().optional(),
+    originalUrl: z.string().optional(),
     description: z.string().optional(),
   }),
 });
