@@ -10,7 +10,7 @@ const {
 const pageTitle = title ? `${title} · JC Note` : "JC Note — 在程式、書法與閱讀之間，慢慢寫";
 const desc = description ?? "陳佳駿的個人部落格：書法、閱讀、程式與史論短文。";
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL("/og.png", Astro.site);
+const ogImage = new URL("/og.jpg", Astro.site);
 const jsonLd =
   type === "article"
     ? {
