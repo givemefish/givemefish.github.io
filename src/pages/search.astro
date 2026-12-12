@@ -38,22 +38,12 @@ import Base from "../layouts/Base.astro";
 </style>
 
 <script>
+  import { esc, highlight } from "../lib/highlight.js";
+
   const input = document.getElementById("search-input");
   const status = document.getElementById("search-status");
   const list = document.getElementById("search-results");
   let index = null;
-
-  const esc = (s) =>
-    s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-  function highlight(text, terms) {
-    let out = esc(text);
-    for (const t of terms) {
-      if (!t) continue;
-      out = out.split(esc(t)).join(`<mark>${esc(t)}</mark>`);
-    }
-    return out;
-  }
 
   function snippet(text, terms) {
     const lower = text.toLowerCase();
