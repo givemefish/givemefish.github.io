@@ -1,7 +1,38 @@
 ---
 import "../styles/global.css";
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  type = "website",
+  publishedTime,
+  tags = [],
+} = Astro.props;
 const pageTitle = title ? `${title} · JC Note` : "JC Note — 在程式、書法與閱讀之間，慢慢寫";
+const desc = description ?? "陳佳駿的個人部落格：書法、閱讀、程式與史論短文。";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og.png", Astro.site);
+const jsonLd =
+  type === "article"
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: title,
+        description: desc,
+        datePublished: publishedTime,
+        inLanguage: "zh-TW",
+        author: { "@type": "Person", name: "陳佳駿" },
+        mainEntityOfPage: canonical.href,
+        keywords: tags.join(", "),
+      }
+    : {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "JC Note",
+        description: desc,
+        url: Astro.site?.href,
+        inLanguage: "zh-TW",
+        author: { "@type": "Person", name: "陳佳駿" },
+      };
 ---
 <!doctype html>
 <html lang="zh-TW">
@@ -9,7 +40,26 @@ const pageTitle = title ? `${title} · JC Note` : "JC Note — 在程式、書�
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <meta name="description" content={description ?? "陳佳駿的個人部落格：書法、閱讀、程式與史論短文。"} />
+    <meta name="description" content={desc} />
+    <meta name="author" content="陳佳駿" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="JC Note" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    {type === "article" && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
+    {type === "article" &&
+      tags.map((t) => <meta property="article:tag" content={t} />)}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="JC Note" href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

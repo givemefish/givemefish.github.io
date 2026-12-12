@@ -1,19 +1,25 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import { fmtDate, excerpt } from "../../lib/text";
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
   return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
-const fmt = (d) => d.toLocaleDateString("zh-TW", { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Taipei" });
 ---
-<Base title={post.data.title}>
+<Base
+  title={post.data.title}
+  description={excerpt(post.body ?? "", 120)}
+  type="article"
+  publishedTime={post.data.date.toISOString()}
+  tags={post.data.tags}
+>
   <article class="post">
     <h1>{post.data.title}</h1>
     <div class="meta">
-      {fmt(post.data.date)}
+      {fmtDate(post.data.date)}
       {post.data.threads && <> · <a href={post.data.threads}>Threads 原文</a></>}
     </div>
     <div class="body">
