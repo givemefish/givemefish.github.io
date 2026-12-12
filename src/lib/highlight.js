@@ -6,15 +6,15 @@ export const esc = (s) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 export function highlight(text, terms) {
-  const lower = text.toLowerCase();
   const intervals = [];
   for (const t of terms) {
     if (!t) continue;
     const needle = t.toLowerCase();
-    let i = lower.indexOf(needle);
-    while (i >= 0) {
-      intervals.push([i, i + needle.length]);
-      i = lower.indexOf(needle, i + 1);
+    // 逐位置以原文字串比對，避免 toLowerCase() 展開字元（如 İ）造成位移錯位
+    for (let i = 0; i + t.length <= text.length; i++) {
+      if (text.slice(i, i + t.length).toLowerCase() === needle) {
+        intervals.push([i, i + t.length]);
+      }
     }
   }
   if (intervals.length === 0) return esc(text);

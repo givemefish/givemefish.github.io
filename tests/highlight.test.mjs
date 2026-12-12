@@ -37,3 +37,7 @@ test("無匹配或空關鍵字回傳 escaping 後原文", () => {
   assert.equal(highlight("書法", [""]), "書法");
   assert.equal(highlight("書法", []), "書法");
 });
+
+test("toLowerCase 展開字元（İ）不造成標示位移", () => {
+  assert.equal(highlight("İ AI", ["AI"]), "İ <mark>AI</mark>");
+});
