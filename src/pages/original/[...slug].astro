@@ -1,0 +1,32 @@
+---
+import { getCollection, getEntry, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { excerpt } from "../../lib/text";
+export async function getStaticPaths() {
+  const originals = await getCollection("original");
+  return originals.map((o) => ({ params: { slug: o.id }, props: { original: o } }));
+}
+const { original } = Astro.props;
+const { Content } = await render(original);
+const post = await getEntry("blog", original.data.post);
+---
+<Base
+  title={`${original.data.title}（出處原文）`}
+  description={excerpt(original.body ?? "", 120)}
+>
+  <article class="post">
+    <h1>{original.data.title}</h1>
+    <div class="meta">
+      出處原文
+      {post && <> · <a href={`/blog/${post.id}/`}>返回評論〈{post.data.title}〉</a></>}
+    </div>
+    <div class="body">
+      <Content />
+    </div>
+    <div class="meta">
+      原文來源：{original.data.sourceUrl
+        ? <a href={original.data.sourceUrl}>{original.data.source}</a>
+        : original.data.source}
+    </div>
+  </article>
+</Base>

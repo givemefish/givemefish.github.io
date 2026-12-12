@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection, getEntry, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { fmtDate, excerpt } from "../../lib/text";
 export async function getStaticPaths() {
@@ -8,6 +8,7 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
+const original = await getEntry("original", post.id);
 ---
 <Base
   title={post.data.title}
@@ -21,6 +22,7 @@ const { Content } = await render(post);
     <div class="meta">
       {fmtDate(post.data.date)}
       {post.data.threads && <> · <a href={post.data.threads}>Threads 原文</a></>}
+      {original && <> · <a href={`/original/${post.id}/`}>出處原文</a></>}
     </div>
     <div class="body">
       <Content />
