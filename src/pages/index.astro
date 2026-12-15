@@ -1,0 +1,22 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { fmtDate, excerpt } from "../lib/text";
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+<Base>
+  <ul class="post-list">
+    {posts.map((p) => (
+      <li>
+        <div class="date">{fmtDate(p.data.date)}</div>
+        <a class="title" href={`/blog/${p.id}/`}>{p.data.title}</a>
+        <div class="excerpt">{excerpt(p.body ?? "")}</div>
+        <div class="tags">
+          {p.data.tags.map((t) => <a href={`/tags/${t}/`}>{t}</a>)}
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>

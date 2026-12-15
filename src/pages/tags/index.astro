@@ -1,0 +1,14 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+const posts = await getCollection("blog");
+const counts = new Map();
+for (const p of posts) for (const t of p.data.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
+const tags = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+---
+<Base title="標籤">
+  <h1>標籤</h1>
+  <div class="tags">
+    {tags.map(([t, n]) => <a href={`/tags/${t}/`}>{t}（{n}）</a>)}
+  </div>
+</Base>

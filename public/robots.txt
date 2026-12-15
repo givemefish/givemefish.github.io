@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://givemefish.github.io/sitemap-index.xml

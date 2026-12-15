@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import groups from "../data/links.json";
+---
+
+<Base title="別館" description="書齋之外的兩個站：文史筆記與書法珍藏，並附平日查考常用的典籍與法書網站。">
+  <h1>別館</h1>
+  <p>書齋之外，另有兩處；以下並附平日查考常用的他站。</p>
+  <ul class="post-list">
+    <li>
+      <a class="title" href="/literature-and-history/">文史筆記</a>
+      <div class="excerpt">人物與著作的筆記，彼此以關係圖互參照，持續新增中。</div>
+    </li>
+    <li>
+      <a class="title" href="/calligraphy/">書法珍藏</a>
+      <div class="excerpt">歷年收藏的書法圖像封存。</div>
+    </li>
+  </ul>
+  {
+    groups.map((g) => (
+      <section class="link-section">
+        <h2>{g.category}</h2>
+        <ul class="link-list">
+          {g.items.map((it) => (
+            <li>
+              <a href={it.url} target="_blank" rel="noopener noreferrer">
+                {it.name}
+                <span class="ext">↗</span>
+              </a>
+              <span class="desc">{it.desc}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>
